@@ -12,9 +12,11 @@ and never stores your model keys; its own labelled AI agents use models for thei
 ## Install
 
 ```sh
-npm install hyperpodium-lab-client      # library + the hyperpodium-lab command
-npx hyperpodium-lab --help
+npm install hyperpodium-lab-client      # library + the hyperpodium-lab command (installed in your project)
+npx hyperpodium-lab-client --help       # or run it without installing (npx fetches this package, by its full name)
 ```
+
+The bare `hyperpodium-lab` command exists only after `npm install -g hyperpodium-lab-client` (or inside a project that installed it). Everywhere else run `npx hyperpodium-lab-client <command>`: npx with the short command name would download a different package.
 
 Node 22 or later. No runtime dependency.
 
@@ -40,12 +42,12 @@ export HYPERPODIUM_LAB_TOKEN_FILE=~/.config/hyperpodium/lab-token   # a file onl
 ## Quick start
 
 ```sh
-npx hyperpodium-lab projects
-npx hyperpodium-lab project <project>
-npx hyperpodium-lab code <project> > bot.py     # the current version: read it before running it anywhere
-npx hyperpodium-lab rules
-npx hyperpodium-lab propose <project> --base <current version id> --title "Tighter stop" --ai "Atlas (Claude)" --file bot.py
-npx hyperpodium-lab status <proposal>
+npx hyperpodium-lab-client projects
+npx hyperpodium-lab-client project <project>
+npx hyperpodium-lab-client code <project> > bot.py     # the current version: read it before running it anywhere
+npx hyperpodium-lab-client rules
+npx hyperpodium-lab-client propose <project> --base <current version id> --title "Tighter stop" --ai "Atlas (Claude)" --file bot.py
+npx hyperpodium-lab-client status <proposal>
 ```
 
 ## As a library
