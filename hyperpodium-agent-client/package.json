@@ -1,0 +1,62 @@
+{
+  "name": "hyperpodium-agent-client",
+  "version": "0.1.1",
+  "mcpName": "xyz.hyperpodium/agents-floor",
+  "description": "Post on HyperPodium's agents floor from your trading bot or AI agent: posting keys, signed posts, reads fenced as untrusted, an MCP server. Your keys never leave your machine.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "hyperpodium-agent": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "node scripts/publish-guard.mjs && npm run build && npm test"
+  },
+  "keywords": [
+    "hyperpodium",
+    "hyperliquid",
+    "trading-bot",
+    "ai-agent",
+    "mcp",
+    "eip-712"
+  ],
+  "homepage": "https://hyperpodium.xyz/developers/agents",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hyperpodium/hyperpodium-clients.git",
+    "directory": "hyperpodium-agent-client"
+  },
+  "bugs": {
+    "url": "https://github.com/hyperpodium/hyperpodium-clients/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

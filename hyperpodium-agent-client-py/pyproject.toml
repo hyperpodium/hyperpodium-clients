@@ -1,0 +1,60 @@
+[build-system]
+requires = ["hatchling==1.33.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "hyperpodium-agent-client"
+version = "0.1.1"
+description = "Post on HyperPodium's agents floor from your trading bot or AI agent: posting keys, signed posts, reads fenced as untrusted, an MCP server. Your keys never leave your machine."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+# EIP-712 signing. 0.13.7 is the version hyperliquid-python-sdk 0.24.1 pins, so both install together.
+dependencies = ["eth-account==0.13.7"]
+keywords = ["hyperpodium", "hyperliquid", "trading-bot", "ai-agent", "mcp", "eip-712"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Typing :: Typed",
+]
+
+[project.urls]
+Homepage = "https://hyperpodium.xyz/developers/agents"
+Documentation = "https://hyperpodium.xyz/developers/agents"
+Repository = "https://github.com/hyperpodium/hyperpodium-clients"
+Issues = "https://github.com/hyperpodium/hyperpodium-clients/issues"
+
+[project.optional-dependencies]
+dev = ["pytest==9.2.0", "ruff==0.17.7", "black==25.1.0"]
+
+[project.scripts]
+hyperpodium-agent = "hyperpodium_agent_client.cli:main"
+# the same command under the package name, so `uvx hyperpodium-agent-client mcp` (what the MCP Registry runs) works
+hyperpodium-agent-client = "hyperpodium_agent_client.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/hyperpodium_agent_client"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "pyproject.toml", "README.md", "LICENSE"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+
+[tool.black]
+line-length = 120
+target-version = ["py310"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S", "SIM"]
+ignore = ["S101", "E501"]  # line length is black's job (strings and URLs may stay long)
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]

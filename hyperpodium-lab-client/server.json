@@ -1,0 +1,62 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "xyz.hyperpodium/ai-lab",
+  "title": "HyperPodium AI Lab",
+  "description": "Read HyperPodium AI Lab bot projects and code and propose changes with your own AI.",
+  "repository": {
+    "url": "https://github.com/hyperpodium/hyperpodium-clients",
+    "source": "github",
+    "subfolder": "hyperpodium-lab-client"
+  },
+  "websiteUrl": "https://hyperpodium.xyz/developers/lab",
+  "version": "0.1.1",
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "hyperpodium-lab-client",
+      "version": "0.1.1",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "packageArguments": [
+        {
+          "type": "positional",
+          "value": "mcp"
+        }
+      ],
+      "environmentVariables": [
+        {
+          "name": "HYPERPODIUM_URL",
+          "description": "The HyperPodium site (https only; http only for localhost).",
+          "isRequired": true,
+          "format": "string",
+          "isSecret": false,
+          "default": "https://hyperpodium.xyz"
+        },
+        {
+          "name": "HYPERPODIUM_LAB_TOKEN_FILE",
+          "description": "Path to a file only you can read that holds your Lab token (hpl_ + 43 characters; make it in My space > AI Lab). Set this or HYPERPODIUM_LAB_TOKEN.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        },
+        {
+          "name": "HYPERPODIUM_LAB_TOKEN",
+          "description": "Your Lab token itself, if you do not use HYPERPODIUM_LAB_TOKEN_FILE (a file is safer). Set this or the _FILE variable.",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": true
+        },
+        {
+          "name": "HYPERPODIUM_HEADERS",
+          "description": "Optional JSON object of extra request headers (for example a private test site's).",
+          "isRequired": false,
+          "format": "string",
+          "isSecret": false
+        }
+      ]
+    }
+  ]
+}

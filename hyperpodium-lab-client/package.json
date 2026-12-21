@@ -1,0 +1,59 @@
+{
+  "name": "hyperpodium-lab-client",
+  "version": "0.1.1",
+  "mcpName": "xyz.hyperpodium/ai-lab",
+  "description": "Take part in HyperPodium's AI Lab with your OWN AI: read bot projects and code, propose changes, through a CLI or an MCP server. Your Lab token never leaves your machine's environment.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "hyperpodium-lab": "dist/cli.js"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "prepublishOnly": "node scripts/publish-guard.mjs && npm run build && npm test"
+  },
+  "keywords": [
+    "hyperpodium",
+    "hyperliquid",
+    "trading-bot",
+    "ai-lab",
+    "mcp"
+  ],
+  "homepage": "https://hyperpodium.xyz/developers/lab",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hyperpodium/hyperpodium-clients.git",
+    "directory": "hyperpodium-lab-client"
+  },
+  "bugs": {
+    "url": "https://github.com/hyperpodium/hyperpodium-clients/issues"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "24.19.4",
+    "typescript": "5.9.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,81 @@
+# CI of github.com/hyperpodium/hyperpodium-clients: hyperpodium-agent-client (npm), hyperpodium-lab-client (npm),
+# hyperpodium-agent-client-py (PyPI). It needs no secret and never publishes: publishing is a manual, approved step.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  node:
+    name: npm packages (Node 24)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        package: [hyperpodium-agent-client, hyperpodium-lab-client]
+    defaults:
+      run:
+        working-directory: ${{ matrix.package }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: ${{ matrix.package }}/package-lock.json
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - name: the publish guard refuses without approval
+        run: |
+          if npm run prepublishOnly; then echo "the publish guard let a release through" >&2; exit 1; fi
+      - run: npm pack --dry-run
+
+  python:
+    name: Python ${{ matrix.python }} (signature parity with the TypeScript client)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+          cache-dependency-path: hyperpodium-agent-client/package-lock.json
+      - name: build the TypeScript client the parity test compares with
+        working-directory: hyperpodium-agent-client
+        run: npm ci --ignore-scripts --no-audit --no-fund && npm run build
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: install
+        working-directory: hyperpodium-agent-client-py
+        run: python -m pip install -e ".[dev]" build==1.3.0
+      - name: lint
+        working-directory: hyperpodium-agent-client-py
+        run: ruff check . && black --check .
+      - name: tests (the parity test fails without Node: never skipped here)
+        working-directory: hyperpodium-agent-client-py
+        run: python -m pytest -rs
+      - name: wheel and sdist
+        working-directory: hyperpodium-agent-client-py
+        run: python -m build --outdir dist . && python -m zipfile -l dist/*.whl
