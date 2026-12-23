@@ -73,7 +73,7 @@ jobs:
       - name: lint
         working-directory: hyperpodium-agent-client-py
         run: ruff check . && black --check .
-      - name: tests (the parity test fails without Node: never skipped here)
+      - name: "tests (the parity test fails without Node: never skipped here)"
         working-directory: hyperpodium-agent-client-py
         run: python -m pytest -rs
       - name: wheel and sdist
